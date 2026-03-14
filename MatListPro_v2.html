@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/>
+<meta name="theme-color" content="#1565C0"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-title" content="MatList Pro"/>
+<title>MatList Pro</title>
+<link rel="manifest" href="manifest.json"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{
+  --blue:#1565C0;--blue2:#1976D2;--blue3:#42A5F5;--blue-light:#E3F2FD;--blue-mid:#BBDEFB;
+  --white:#FFFFFF;--bg:#F5F8FF;--bg2:#EEF4FF;
+  --text:#0D1B3E;--text2:#3A4A6B;--muted:#8A96B0;
+  --border:#D0DCF0;--border2:#B8CCE8;
+  --green:#1B7F4F;--green-light:#E8F5E9;
+  --red:#C62828;--red-light:#FFEBEE;
+  --shadow:0 2px 12px rgba(21,101,192,0.10);
+  --shadow2:0 4px 24px rgba(21,101,192,0.18);
+}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overscroll-behavior:none;}
+
+/* HEADER */
+.header{
+  background:linear-gradient(135deg,var(--blue),var(--blue2));
+  padding:16px 18px 14px;
+  display:flex;align-items:center;gap:12px;
+  box-shadow:0 4px 20px rgba(21,101,192,0.25);
+  position:sticky;top:0;z-index:200;
+}
+.header-logo{width:38px;height:38px;background:rgba(255,255,255,0.2);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;}
+.header-title{font-size:18px;font-weight:900;color:#fff;letter-spacing:0.3px;}
+.header-sub{font-size:11px;color:rgba(255,255,255,0.75);margin-top:1px;}
+.header-badge{margin-left:auto;font-size:11px;background:rgba(255,255,255,0.2);border-radius:20px;padding:5px 12px;color:#fff;font-weight:700;}
+
+/* BOTTOM NAV */
+.bottom-nav{
+  position:fixed;bottom:0;left:0;right:0;
+  background:var(--white);border-top:1.5px solid var(--border);
+  display:flex;z-index:200;
+  box-shadow:0 -4px 20px rgba(21,101,192,0.08);
+}
+.nav-btn{
+  flex:1;padding:10px 0 8px;display:flex;flex-direction:column;align-items:center;gap:3px;
+  background:none;border:none;color:var(--muted);font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:10px;font-weight:700;cursor:pointer;transition:color 0.2s;position:relative;
+}
+.nav-btn.active{color:var(--blue);}
+.nav-btn.active::after{content:'';position:absolute;bottom:0;left:20%;right:20%;height:3px;background:var(--blue);border-radius:3px 3px 0 0;}
+.nav-icon{font-size:21px;}
+
+/* CONTENT */
+.content{padding:16px 14px 90px;}
+
+/* CARDS */
+.card{background:var(--white);border-radius:16px;padding:16px;border:1px solid var(--border);margin-bottom:14px;box-shadow:var(--shadow);}
+.card-title{font-size:12px;font-weight:800;color:var(--blue);margin-bottom:12px;text-transform:uppercase;letter-spacing:0.8px;display:flex;align-items:center;gap:6px;}
+
+/* SECTION HEADER */
+.section-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;}
+.section-title{font-size:15px;font-weight:800;color:var(--text);}
+.section-sub{font-size:12px;color:var(--muted);margin-top:1px;}
+
+/* PROJECTS SCREEN */
+.proj-grid{display:flex;flex-direction:column;gap:10px;}
+.proj-card{
+  background:var(--white);border-radius:16px;padding:18px 16px;
+  border:2px solid var(--border);box-shadow:var(--shadow);
+  display:flex;align-items:center;gap:14px;cursor:pointer;
+  transition:all 0.2s;
+}
+.proj-card.active-proj{border-color:var(--blue);background:var(--blue-light);}
+.proj-card:active{transform:scale(0.98);}
+.proj-icon{width:46px;height:46px;border-radius:12px;background:var(--blue-light);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;}
+.proj-card.active-proj .proj-icon{background:var(--blue);font-size:22px;}
+.proj-name{font-weight:800;font-size:15px;color:var(--text);}
+.proj-meta{font-size:12px;color:var(--muted);margin-top:3px;}
+.proj-actions{margin-left:auto;display:flex;gap:8px;align-items:center;}
+.active-chip{font-size:10px;background:var(--blue);color:#fff;border-radius:20px;padding:4px 10px;font-weight:800;}
+.icon-btn{width:34px;height:34px;border-radius:9px;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:16px;transition:all 0.15s;}
+.icon-btn.danger{background:var(--red-light);color:var(--red);}
+.icon-btn.blue{background:var(--blue-light);color:var(--blue);}
+
+.add-proj-btn{
+  background:var(--white);border:2px dashed var(--blue-mid);border-radius:16px;padding:16px;
+  display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;
+  color:var(--blue);font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;font-weight:700;
+  transition:all 0.2s;
+}
+.add-proj-btn:active{background:var(--blue-light);}
+
+/* PROJECT DETAIL (list inside project) */
+.proj-detail-header{
+  background:linear-gradient(135deg,var(--blue),var(--blue2));
+  padding:16px 16px 14px;margin:-16px -14px 16px;
+  border-radius:0;
+}
+.proj-detail-name{font-size:18px;font-weight:900;color:#fff;}
+.proj-detail-meta{font-size:12px;color:rgba(255,255,255,0.75);margin-top:3px;}
+.back-btn{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,0.2);border:none;color:#fff;border-radius:10px;padding:8px 14px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:13px;cursor:pointer;margin-bottom:14px;}
+
+/* LIST ITEMS */
+.list-item{
+  background:var(--white);border-radius:16px;border:1.5px solid var(--border);
+  margin-bottom:10px;box-shadow:var(--shadow);overflow:hidden;
+  animation:slideIn 0.25s ease;
+}
+@keyframes slideIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.list-item-top{display:flex;align-items:center;gap:12px;padding:13px 14px;}
+.item-img{width:52px;height:52px;border-radius:10px;object-fit:cover;background:var(--blue-light);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:26px;}
+.item-main{flex:1;}
+.item-name{font-weight:800;font-size:14px;color:var(--text);}
+.item-brand-row{font-size:12px;color:var(--muted);margin-top:2px;}
+.item-price-chip{display:inline-block;background:var(--blue-light);color:var(--blue);font-size:11px;font-weight:800;border-radius:6px;padding:2px 8px;margin-left:6px;}
+.item-controls{display:flex;align-items:center;gap:0;background:var(--bg2);border-radius:10px;border:1.5px solid var(--border);overflow:hidden;}
+.qty-btn{width:34px;height:34px;border:none;background:none;cursor:pointer;font-size:20px;color:var(--blue);font-weight:900;display:flex;align-items:center;justify-content:center;transition:background 0.15s;}
+.qty-btn:active{background:var(--blue-mid);}
+.qty-display{min-width:34px;text-align:center;font-weight:800;font-size:15px;color:var(--text);}
+.item-detail-row{padding:0 14px 13px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+.detail-chip{font-size:11px;background:var(--bg2);border:1px solid var(--border);border-radius:6px;padding:3px 9px;font-weight:700;color:var(--text2);}
+.detail-chip.green{background:var(--green-light);color:var(--green);border-color:#A5D6A7;}
+.notes-chip{font-size:11px;color:var(--muted);font-style:italic;}
+.item-delete{width:36px;height:36px;border-radius:9px;border:none;background:var(--red-light);color:var(--red);cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+
+/* SEARCH */
+.search-input{
+  width:100%;padding:13px 42px 13px 16px;border-radius:12px;
+  border:2px solid var(--border2);background:var(--white);
+  color:var(--text);font-size:15px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;
+  outline:none;transition:border 0.2s;box-shadow:var(--shadow);
+}
+.search-input:focus{border-color:var(--blue);}
+.search-input::placeholder{color:var(--muted);}
+.search-wrap{position:relative;margin-bottom:12px;}
+.search-icon{position:absolute;left:13px;top:50%;transform:translateY(-50%);font-size:18px;pointer-events:none;}
+.search-input{padding-left:42px;}
+.clear-btn{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--muted);font-size:20px;cursor:pointer;}
+
+/* SUGGESTIONS */
+.suggest-item{
+  display:flex;align-items:center;gap:12px;padding:11px 14px;
+  border-radius:12px;cursor:pointer;margin-bottom:6px;
+  background:var(--white);border:1.5px solid var(--border);
+  box-shadow:var(--shadow);transition:all 0.15s;
+}
+.suggest-item.popular{border-color:var(--blue);background:var(--blue-light);}
+.suggest-item:active{transform:scale(0.98);}
+.suggest-emoji{width:42px;height:42px;border-radius:10px;background:var(--bg2);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;}
+.suggest-item.popular .suggest-emoji{background:var(--blue);}
+.suggest-info{flex:1;}
+.suggest-brand{font-weight:800;font-size:14px;color:var(--text);}
+.suggest-item-name{font-size:12px;color:var(--muted);margin-top:1px;}
+.suggest-right{text-align:right;}
+.suggest-price{font-size:12px;font-weight:800;color:var(--blue);}
+.popular-badge{font-size:9px;background:var(--blue);color:#fff;border-radius:4px;padding:2px 6px;font-weight:800;display:inline-block;margin-top:3px;}
+
+/* ADD FORM */
+.add-form{
+  background:var(--white);border-radius:16px;padding:18px;
+  border:2px solid var(--blue);box-shadow:var(--shadow2);margin-top:14px;
+}
+.add-form-header{display:flex;align-items:center;gap:12px;margin-bottom:16px;}
+.add-form-emoji{width:52px;height:52px;border-radius:12px;background:var(--blue-light);display:flex;align-items:center;justify-content:center;font-size:28px;}
+.add-form-brand{font-weight:900;font-size:17px;color:var(--text);}
+.add-form-item{font-size:13px;color:var(--muted);margin-top:2px;}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;}
+.form-group{display:flex;flex-direction:column;gap:5px;}
+.form-group.full{grid-column:1/-1;}
+.form-label{font-size:11px;font-weight:800;color:var(--blue);text-transform:uppercase;letter-spacing:0.5px;}
+.form-input,.form-select{
+  padding:10px 12px;border-radius:10px;border:1.5px solid var(--border2);
+  background:var(--bg);color:var(--text);font-size:14px;
+  font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;outline:none;
+  transition:border 0.2s;
+}
+.form-input:focus,.form-select:focus{border-color:var(--blue);}
+.form-select{background:var(--white);}
+
+/* BUTTONS */
+.btn-blue{
+  width:100%;padding:14px;border-radius:12px;border:none;
+  background:linear-gradient(135deg,var(--blue),var(--blue2));
+  color:#fff;font-weight:900;font-size:16px;
+  font-family:'Plus Jakarta Sans',sans-serif;cursor:pointer;
+  box-shadow:0 4px 14px rgba(21,101,192,0.35);transition:all 0.2s;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+}
+.btn-blue:active{transform:scale(0.98);}
+.btn-outline{
+  width:100%;padding:12px;border-radius:12px;
+  border:2px solid var(--border2);background:var(--white);
+  color:var(--text2);font-family:'Plus Jakarta Sans',sans-serif;
+  font-weight:700;font-size:14px;cursor:pointer;
+}
+.btn-row{display:flex;gap:10px;margin-top:12px;}
+.btn-row .btn-blue,.btn-row .btn-outline{flex:1;}
+.btn-green-sm{
+  padding:9px 16px;border-radius:20px;border:none;
+  background:linear-gradient(135deg,#1B7F4F,#2E7D32);
+  color:#fff;font-weight:800;font-size:12px;
+  font-family:'Plus Jakarta Sans',sans-serif;cursor:pointer;
+  display:flex;align-items:center;gap:5px;box-shadow:0 2px 8px rgba(27,127,79,0.3);
+}
+.btn-done{
+  width:100%;padding:16px;border-radius:14px;border:none;
+  background:linear-gradient(135deg,#1B7F4F,#2E7D32);
+  color:#fff;font-weight:900;font-size:17px;
+  font-family:'Plus Jakarta Sans',sans-serif;cursor:pointer;
+  box-shadow:0 4px 16px rgba(27,127,79,0.35);
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  margin-top:16px;
+}
+
+/* QUICK CHIPS */
+.quick-chips{display:flex;flex-wrap:wrap;gap:8px;}
+.quick-chip{
+  padding:8px 14px;border-radius:20px;border:1.5px solid var(--border2);
+  background:var(--white);color:var(--text2);font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:12px;font-weight:700;cursor:pointer;transition:all 0.15s;
+  display:flex;align-items:center;gap:5px;box-shadow:var(--shadow);
+}
+.quick-chip:active{background:var(--blue-light);border-color:var(--blue);color:var(--blue);}
+
+/* EMPTY STATE */
+.empty-state{text-align:center;padding:44px 20px;}
+.empty-icon{font-size:56px;margin-bottom:14px;}
+.empty-title{font-size:17px;font-weight:800;color:var(--text2);}
+.empty-sub{font-size:13px;color:var(--muted);margin-top:6px;line-height:1.6;}
+
+/* TOAST */
+.toast{
+  position:fixed;bottom:82px;left:50%;transform:translateX(-50%);
+  background:var(--green);color:#fff;padding:12px 22px;border-radius:30px;
+  font-weight:800;font-size:14px;box-shadow:0 4px 20px rgba(0,0,0,0.2);
+  z-index:999;white-space:nowrap;animation:toastIn 0.3s ease;
+}
+@keyframes toastIn{from{opacity:0;transform:translateX(-50%) translateY(16px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(13,27,62,0.6);z-index:300;display:flex;align-items:flex-end;backdrop-filter:blur(4px);}
+.modal{background:var(--white);border-radius:24px 24px 0 0;padding:24px 18px;width:100%;border-top:3px solid var(--blue);animation:slideUp 0.3s ease;}
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.modal-title{font-size:17px;font-weight:900;margin-bottom:16px;color:var(--text);}
+.modal-input{width:100%;padding:13px 16px;border-radius:12px;border:2px solid var(--border2);background:var(--bg);color:var(--text);font-size:15px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;outline:none;margin-bottom:14px;}
+.modal-input:focus{border-color:var(--blue);}
+
+/* FAB */
+.fab{
+  position:fixed;bottom:76px;right:18px;
+  width:56px;height:56px;border-radius:16px;
+  background:linear-gradient(135deg,var(--blue),var(--blue2));
+  border:none;color:#fff;font-size:28px;cursor:pointer;
+  box-shadow:0 6px 20px rgba(21,101,192,0.45);
+  display:flex;align-items:center;justify-content:center;
+  z-index:150;transition:all 0.2s;
+}
+.fab:active{transform:scale(0.92);}
+
+/* DONE BANNER */
+.done-banner{
+  background:linear-gradient(135deg,#1B7F4F,#2E7D32);
+  border-radius:16px;padding:18px 20px;margin-bottom:14px;
+  display:flex;align-items:center;gap:14px;
+  box-shadow:0 4px 16px rgba(27,127,79,0.3);
+}
+.done-banner-icon{font-size:32px;}
+.done-banner-title{font-size:16px;font-weight:900;color:#fff;}
+.done-banner-sub{font-size:12px;color:rgba(255,255,255,0.8);margin-top:2px;}
+.done-banner-btn{margin-left:auto;padding:10px 18px;border-radius:12px;border:none;background:rgba(255,255,255,0.25);color:#fff;font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:13px;cursor:pointer;white-space:nowrap;}
+
+/* SUMMARY */
+.summary-box{
+  background:var(--blue-light);border:1.5px solid var(--blue-mid);
+  border-radius:14px;padding:16px;margin-bottom:14px;
+}
+.summary-title{font-size:13px;font-weight:800;color:var(--blue);margin-bottom:10px;}
+.summary-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;}
+.summary-item{text-align:center;}
+.summary-num{font-size:22px;font-weight:900;color:var(--blue);}
+.summary-label{font-size:10px;color:var(--muted);font-weight:700;text-transform:uppercase;}
+
+/* DIVIDER */
+.divider{height:1px;background:var(--border);margin:12px 0;}
+
+/* INSTALL BANNER */
+.install-banner{
+  background:linear-gradient(135deg,var(--blue-light),#E8EAF6);
+  border:1.5px solid var(--blue-mid);border-radius:14px;
+  padding:14px 16px;margin-bottom:14px;display:flex;align-items:center;gap:12px;
+}
+.install-text{flex:1;font-size:13px;font-weight:700;color:var(--text);}
+.install-sub{font-size:11px;color:var(--muted);margin-top:2px;}
+.install-btn{padding:9px 14px;border-radius:10px;border:none;background:var(--blue);color:#fff;font-weight:800;font-size:12px;font-family:'Plus Jakarta Sans',sans-serif;cursor:pointer;white-space:nowrap;}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-logo">🛠️</div>
+  <div>
+    <div class="header-title">MatList Pro</div>
+    <div class="header-sub">Smart Materials List • India</div>
+  </div>
+  <div class="header-badge" id="headerBadge">☁️ Saved</div>
+</div>
+
+<div id="app"></div>
+
+<div class="bottom-nav">
+  <button class="nav-btn active" id="nav-home" onclick="switchTab('home')"><span class="nav-icon">🏠</span>Projects</button>
+  <button class="nav-btn" id="nav-search" onclick="switchTab('search')"><span class="nav-icon">🔍</span>Search</button>
+  <button class="nav-btn" id="nav-about" onclick="switchTab('about')"><span class="nav-icon">ℹ️</span>About</button>
+</div>
+
+<div class="toast" id="toast" style="display:none"></div>
+
+<div class="modal-overlay" id="modal" style="display:none" onclick="closeModal()">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-title" id="modalTitle">📁 New Project</div>
+    <input type="text" id="modalInput" class="modal-input" placeholder="e.g. Home A, Shop Rewiring..." />
+    <div class="btn-row">
+      <button class="btn-blue" onclick="confirmModal()" style="font-size:14px;padding:12px;">✅ Create</button>
+      <button class="btn-outline" onclick="closeModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===== PRODUCT DATABASE =====
+const EMOJI = {
+  wire:"🔌",pipe:"🪠","pipe l":"🔩",bulb:"💡",switch:"🔦",mcb:"⚡",
+  fan:"🌀",socket:"🔌",tape:"📏",conduit:"🧱",cement:"🏗️",paint:"🎨",
+  tile:"🟦",geyser:"🚿",light:"💡","db box":"📦",screw:"🔩",glue:"🗜️",
+  elbow:"🔩",tee:"🔩",reducer:"🔩","wire nut":"🔌","cable tie":"📎",
+  "pvc bend":"🔩","junction box":"📦","weatherproof box":"📦",
+  "wall plug":"🔌","earth wire":"🔌","neutral wire":"🔌","phase wire":"🔌",
+  "copper wire":"🔌","aluminium wire":"🔌","armoured cable":"🔌",
+  "co-axial cable":"📡","cat6 cable":"🌐","flexible pipe":"🪠",
+  "gi pipe":"🪠","cpvc pipe":"🪠","upvc pipe":"🪠",
+  "sanitary tee":"🔩","p trap":"🔩","s trap":"🔩",
+  "ball valve":"🔧","gate valve":"🔧","check valve":"🔧",
+  "water meter":"📊","pressure gauge":"📊",
+  "ms rod":"🏗️","tmt bar":"🏗️","gi wire":"🏗️","binding wire":"🏗️",
+  "plywood":"🪵","blockboard":"🪵","mdf board":"🪵","granite":"🪨",
+  "marble":"🪨","vitrified tile":"🟦","ceramic tile":"🟦","wooden floor":"🪵",
+};
+
+const SIZES = {
+  wire:["1sq mm","1.5sq mm","2.5sq mm","4sq mm","6sq mm","10sq mm","16sq mm"],
+  "copper wire":["1sq mm","1.5sq mm","2.5sq mm","4sq mm","6sq mm"],
+  "aluminium wire":["4sq mm","6sq mm","10sq mm","16sq mm","25sq mm"],
+  "armoured cable":["2 core","3 core","4 core"],
+  pipe:["½ inch","¾ inch","1 inch","1¼ inch","1½ inch","2 inch","3 inch","4 inch"],
+  "pipe l":["½ inch","¾ inch","1 inch","1¼ inch","1½ inch","2 inch"],
+  "gi pipe":["½ inch","¾ inch","1 inch","1¼ inch","1½ inch","2 inch"],
+  "cpvc pipe":["½ inch","¾ inch","1 inch","1¼ inch","1½ inch"],
+  conduit:["20mm","25mm","32mm","40mm","50mm"],
+  bulb:["3W","5W","7W","9W","12W","15W","20W","25W"],
+  fan:["48 inch","56 inch","900mm","1200mm","1400mm"],
+  mcb:["6A","10A","16A","20A","25A","32A","40A","63A","100A"],
+  switch:["1 way","2 way","intermediate","1M","2M","4M","6M"],
+  socket:["2 pin","3 pin 5A","3 pin 15A","6A","16A"],
+  tile:["2x2 ft","2x4 ft","60x60 cm","80x80 cm","60x120 cm"],
+  "tmt bar":["8mm","10mm","12mm","16mm","20mm","25mm"],
+  "ms rod":["8mm","10mm","12mm","16mm","20mm"],
+  "db box":["4 way","6 way","8 way","12 way","16 way","24 way"],
+  geyser:["6L","10L","15L","25L","35L","50L"],
+  paint:["1L","4L","10L","20L","200L drum"],
+  cement:["50kg bag","25kg bag"],
+  marble:["18x18 inch","24x24 inch","2x4 ft"],
+  "vitrified tile":["2x2 ft","2x4 ft","60x60 cm","80x80 cm"],
+};
+
+const PRODUCTS = {
+  "wire":[
+    {brand:"Havells",cat:"Electrical",popular:true,price:"₹45/m"},
+    {brand:"Finolex",cat:"Electrical",popular:true,price:"₹42/m"},
+    {brand:"Polycab",cat:"Electrical",popular:true,price:"₹44/m"},
+    {brand:"KEI",cat:"Electrical",popular:false,price:"₹40/m"},
+    {brand:"RR Kabel",cat:"Electrical",popular:false,price:"₹38/m"},
+    {brand:"Anchor",cat:"Electrical",popular:false,price:"₹41/m"},
+    {brand:"Sterlite",cat:"Electrical",popular:false,price:"₹39/m"},
+  ],
+  "pipe l":[
+    {brand:"Supreme",cat:"Plumbing",popular:true,price:"₹25/pc"},
+    {brand:"Ashirvad",cat:"Plumbing",popular:true,price:"₹22/pc"},
+    {brand:"Finolex",cat:"Plumbing",popular:true,price:"₹20/pc"},
+    {brand:"Prince",cat:"Plumbing",popular:false,price:"₹18/pc"},
+    {brand:"Astral",cat:"Plumbing",popular:false,price:"₹21/pc"},
+  ],
+  "pipe":[
+    {brand:"Supreme",cat:"Plumbing",popular:true,price:"₹120/pc"},
+    {brand:"Ashirvad",cat:"Plumbing",popular:true,price:"₹115/pc"},
+    {brand:"Finolex",cat:"Plumbing",popular:true,price:"₹110/pc"},
+    {brand:"Prince",cat:"Plumbing",popular:false,price:"₹100/pc"},
+    {brand:"Astral",cat:"Plumbing",popular:false,price:"₹105/pc"},
+    {brand:"Wavin",cat:"Plumbing",popular:false,price:"₹108/pc"},
+  ],
+  "bulb":[
+    {brand:"Philips",cat:"Electrical",popular:true,price:"₹99/pc"},
+    {brand:"Syska",cat:"Electrical",popular:true,price:"₹85/pc"},
+    {brand:"Havells",cat:"Electrical",popular:true,price:"₹120/pc"},
+    {brand:"Bajaj",cat:"Electrical",popular:true,price:"₹79/pc"},
+    {brand:"Wipro",cat:"Electrical",popular:false,price:"₹95/pc"},
+    {brand:"Orient",cat:"Electrical",popular:false,price:"₹88/pc"},
+    {brand:"Osram",cat:"Electrical",popular:false,price:"₹110/pc"},
+    {brand:"Crompton",cat:"Electrical",popular:false,price:"₹92/pc"},
+  ],
+  "switch":[
+    {brand:"Havells",cat:"Electrical",popular:true,price:"₹75/pc"},
+    {brand:"Legrand",cat:"Electrical",popular:true,price:"₹150/pc"},
+    {brand:"Anchor",cat:"Electrical",popular:true,price:"₹65/pc"},
+    {brand:"Schneider",cat:"Electrical",popular:true,price:"₹130/pc"},
+    {brand:"Wipro",cat:"Electrical",popular:false,price:"₹70/pc"},
+    {brand:"GM Modular",cat:"Electrical",popular:false,price:"₹80/pc"},
+    {brand:"Crabtree",cat:"Electrical",popular:false,price:"₹140/pc"},
+    {brand:"Panasonic",cat:"Electrical",popular:false,price:"₹90/pc"},
+  ],
+  "mcb":[
+    {brand:"Schneider",cat:"Electrical",popular:true,price:"₹350/pc"},
+    {brand:"Legrand",cat:"Electrical",popular:true,price:"₹320/pc"},
+    {brand:"Havells",cat:"Electrical",popular:true,price:"₹300/pc"},
+    {brand:"ABB",cat:"Electrical",popular:false,price:"₹400/pc"},
+    {brand:"Siemens",cat:"Electrical",popular:false,price:"₹380/pc"},
+    {brand:"L&T",cat:"Electrical",popular:false,price:"₹310/pc"},
+  ],
+  "fan":[
+    {brand:"Crompton",cat:"Electrical",popular:true,price:"₹1200/pc"},
+    {brand:"Havells",cat:"Electrical",popular:true,price:"₹1500/pc"},
+    {brand:"Usha",cat:"Electrical",popular:true,price:"₹1100/pc"},
+    {brand:"Orient",cat:"Electrical",popular:true,price:"₹1300/pc"},
+    {brand:"Bajaj",cat:"Electrical",popular:false,price:"₹1050/pc"},
+    {brand:"Anchor",cat:"Electrical",popular:false,price:"₹1000/pc"},
+    {brand:"Khaitan",cat:"Electrical",popular:false,price:"₹980/pc"},
+  ],
+  "socket":[
+    {brand:"Anchor",cat:"Electrical",popular:true,price:"₹90/pc"},
+    {brand:"Legrand",cat:"Electrical",popular:true,price:"₹180/pc"},
+    {brand:"Havells",cat:"Electrical",popular:true,price:"₹120/pc"},
+    {brand:"GM Modular",cat:"Electrical",popular:false,price:"₹100/pc"},
+    {brand:"Crabtree",cat:"Electrical",popular:false,price:"₹160/pc"},
+  ],
+  "tape":[
+    {brand:"3M",cat:"Electrical",popular:true,price:"₹35/roll"},
+    {brand:"Anchor",cat:"Electrical",popular:true,price:"₹25/roll"},
+    {brand:"Tesa",cat:"General",popular:false,price:"₹40/roll"},
+    {brand:"Denso",cat:"Electrical",popular:false,price:"₹30/roll"},
+  ],
+  "conduit":[
+    {brand:"Precision",cat:"Electrical",popular:true,price:"₹55/m"},
+    {brand:"Polycab",cat:"Electrical",popular:true,price:"₹60/m"},
+    {brand:"Finolex",cat:"Electrical",popular:false,price:"₹52/m"},
+    {brand:"Avocab",cat:"Electrical",popular:false,price:"₹50/m"},
+  ],
+  "cement":[
+    {brand:"UltraTech",cat:"Construction",popular:true,price:"₹380/bag"},
+    {brand:"ACC",cat:"Construction",popular:true,price:"₹370/bag"},
+    {brand:"Ambuja",cat:"Construction",popular:true,price:"₹375/bag"},
+    {brand:"Shree Cement",cat:"Construction",popular:false,price:"₹360/bag"},
+    {brand:"Dalmia",cat:"Construction",popular:false,price:"₹365/bag"},
+    {brand:"JSW",cat:"Construction",popular:false,price:"₹362/bag"},
+    {brand:"Birla",cat:"Construction",popular:false,price:"₹368/bag"},
+  ],
+  "paint":[
+    {brand:"Asian Paints",cat:"Hardware",popular:true,price:"₹250/L"},
+    {brand:"Berger",cat:"Hardware",popular:true,price:"₹240/L"},
+    {brand:"Nerolac",cat:"Hardware",popular:true,price:"₹230/L"},
+    {brand:"Dulux",cat:"Hardware",popular:false,price:"₹260/L"},
+    {brand:"Indigo",cat:"Hardware",popular:false,price:"₹220/L"},
+  ],
+  "tile":[
+    {brand:"Kajaria",cat:"Construction",popular:true,price:"₹55/sqft"},
+    {brand:"Somany",cat:"Construction",popular:true,price:"₹52/sqft"},
+    {brand:"Orient Bell",cat:"Construction",popular:true,price:"₹48/sqft"},
+    {brand:"Johnson",cat:"Construction",popular:false,price:"₹45/sqft"},
+    {brand:"Nitco",cat:"Construction",popular:false,price:"₹50/sqft"},
+  ],
+  "geyser":[
+    {brand:"Racold",cat:"Electrical",popular:true,price:"₹6500/pc"},
+    {brand:"Havells",cat:"Electrical",popular:true,price:"₹7000/pc"},
+    {brand:"Bajaj",cat:"Electrical",popular:true,price:"₹5500/pc"},
+    {brand:"AO Smith",cat:"Electrical",popular:false,price:"₹9000/pc"},
+    {brand:"Crompton",cat:"Electrical",popular:false,price:"₹6000/pc"},
+  ],
+  "db box":[
+    {brand:"Schneider",cat:"Electrical",popular:true,price:"₹800/pc"},
+    {brand:"Legrand",cat:"Electrical",popular:true,price:"₹900/pc"},
+    {brand:"Havells",cat:"Electrical",popular:true,price:"₹750/pc"},
+    {brand:"Hager",cat:"Electrical",popular:false,price:"₹1100/pc"},
+  ],
+  "light":[
+    {brand:"Philips",cat:"Electrical",popular:true,price:"₹350/pc"},
+    {brand:"Syska",cat:"Electrical",popular:true,price:"₹300/pc"},
+    {brand:"Havells",cat:"Electrical",popular:true,price:"₹400/pc"},
+    {brand:"Wipro",cat:"Electrical",popular:false,price:"₹320/pc"},
+    {brand:"Bajaj",cat:"Electrical",popular:false,price:"₹280/pc"},
+  ],
+  "tmt bar":[
+    {brand:"TATA Tiscon",cat:"Construction",popular:true,price:"₹58/kg"},
+    {brand:"JSW",cat:"Construction",popular:true,price:"₹56/kg"},
+    {brand:"SAIL",cat:"Construction",popular:true,price:"₹55/kg"},
+    {brand:"Vizag Steel",cat:"Construction",popular:false,price:"₹54/kg"},
+    {brand:"Kamdhenu",cat:"Construction",popular:false,price:"₹53/kg"},
+  ],
+  "marble":[
+    {brand:"Rajasthan Marble",cat:"Construction",popular:true,price:"₹80/sqft"},
+    {brand:"Statuario",cat:"Construction",popular:true,price:"₹120/sqft"},
+    {brand:"Kishangarh",cat:"Construction",popular:false,price:"₹70/sqft"},
+  ],
+  "vitrified tile":[
+    {brand:"Kajaria",cat:"Construction",popular:true,price:"₹65/sqft"},
+    {brand:"Somany",cat:"Construction",popular:true,price:"₹60/sqft"},
+    {brand:"Nitco",cat:"Construction",popular:false,price:"₹55/sqft"},
+    {brand:"RAK",cat:"Construction",popular:false,price:"₹70/sqft"},
+  ],
+  "plywood":[
+    {brand:"Greenply",cat:"Hardware",popular:true,price:"₹80/sqft"},
+    {brand:"Century",cat:"Hardware",popular:true,price:"₹75/sqft"},
+    {brand:"Kitply",cat:"Hardware",popular:false,price:"₹70/sqft"},
+    {brand:"National",cat:"Hardware",popular:false,price:"₹65/sqft"},
+  ],
+};
+
+const UNITS=["piece","meter","kg","liter","roll","bag","box","set","pair","feet","inch","sqft","bundle","coil"];
+const QUICK_ITEMS=[
+  {name:"Bulb",emoji:"💡"},{name:"Wire",emoji:"🔌"},{name:"Switch",emoji:"🔦"},
+  {name:"Pipe",emoji:"🪠"},{name:"Fan",emoji:"🌀"},{name:"MCB",emoji:"⚡"},
+  {name:"Cement",emoji:"🏗️"},{name:"Paint",emoji:"🎨"},{name:"Tile",emoji:"🟦"},
+  {name:"Geyser",emoji:"🚿"},{name:"Socket",emoji:"🔌"},{name:"Conduit",emoji:"🧱"},
+  {name:"DB Box",emoji:"📦"},{name:"TMT Bar",emoji:"🏗️"},{name:"Plywood",emoji:"🪵"},
+];
+
+// ===== STATE =====
+let S={
+  tab:"home",
+  projects:[],
+  activeProjectId:null,
+  openProjectId:null, // which project is open (detail view)
+  search:"",suggestions:[],selectedProduct:null,
+  qty:1,unit:"piece",notes:"",size:"",weight:"",length:"",
+};
+
+function load(){
+  try{
+    const d=localStorage.getItem("matlist_v3");
+    if(d){const p=JSON.parse(d);S.projects=p.projects||[];S.activeProjectId=p.activeProjectId;}
+  }catch(e){}
+  if(!S.projects.length){
+    S.projects=[
+      {id:"p1",name:"Home A",emoji:"🏠",items:[],done:false},
+      {id:"p2",name:"Home B",emoji:"🏡",items:[],done:false},
+    ];
+    S.activeProjectId="p1";
+  }
+  if(!S.activeProjectId)S.activeProjectId=S.projects[0].id;
+}
+
+function save(){
+  try{localStorage.setItem("matlist_v3",JSON.stringify({projects:S.projects,activeProjectId:S.activeProjectId}));}catch(e){}
+}
+
+function proj(id){return S.projects.find(p=>p.id===(id||S.activeProjectId))||S.projects[0];}
+function openProj(){return S.openProjectId?proj(S.openProjectId):null;}
+
+// ===== SEARCH =====
+function doSearch(q){
+  if(!q.trim())return[];
+  const low=q.toLowerCase().trim();
+  const out=[];
+  for(const[key,brands]of Object.entries(PRODUCTS)){
+    if(key.includes(low)||low.includes(key)||key.split(" ")[0].startsWith(low[0])){
+      brands.forEach(b=>out.push({...b,itemName:key}));
+    }
+  }
+  out.sort((a,b)=>(b.popular?1:0)-(a.popular?1:0));
+  const seen=new Set();
+  return out.filter(r=>{const k=r.brand+r.itemName;if(seen.has(k))return false;seen.add(k);return true;}).slice(0,30);
+}
+
+// ===== RENDER =====
+function render(){
+  ["home","search","about"].forEach(t=>{
+    const el=document.getElementById("nav-"+t);
+    if(el)el.className="nav-btn"+(S.tab===t?" active":"");
+  });
+  const app=document.getElementById("app");
+  if(S.tab==="home")app.innerHTML=renderHome();
+  else if(S.tab==="search")app.innerHTML=renderSearch();
+  else app.innerHTML=renderAbout();
+}
+
+// HOME = projects grid OR project detail
+function renderHome(){
+  // If a project is open, show its items
+  if(S.openProjectId){
+    return renderProjectDetail();
+  }
+  const emojis=["🏠","🏡","🏢","🏗️","🏬","🏭","🏚️","🏘️"];
+  let html=`<div class="content">`;
+
+  if(!localStorage.getItem("install_dismissed")){
+    html+=`<div class="install-banner">
+      <div>📲</div>
+      <div class="install-text">Install as App on Android<div class="install-sub">Tap ⋮ in Chrome → "Add to Home Screen"</div></div>
+      <button class="install-btn" onclick="localStorage.setItem('install_dismissed','1');render()">Got it</button>
+    </div>`;
+  }
+
+  html+=`<div class="section-header">
+    <div><div class="section-title">My Projects</div><div class="section-sub">Tap a project to open</div></div>
+  </div>
+  <div class="proj-grid">`;
+
+  S.projects.forEach((p,i)=>{
+    const totalItems=p.items.reduce((s,it)=>s+it.qty,0);
+    html+=`<div class="proj-card${p.done?" active-proj":""}" onclick="openProject('${p.id}')">
+      <div class="proj-icon">${p.emoji||emojis[i%emojis.length]}</div>
+      <div style="flex:1">
+        <div class="proj-name">${p.name}</div>
+        <div class="proj-meta">${p.items.length} items • Qty: ${totalItems}${p.done?' • ✅ Done':''}</div>
+      </div>
+      <div class="proj-actions">
+        ${p.done?`<span class="active-chip" style="background:var(--green)">✅ Done</span>`:`<span class="active-chip" style="background:var(--blue2)">Active</span>`}
+        ${S.projects.length>1?`<button class="icon-btn danger" onclick="event.stopPropagation();deleteProject('${p.id}')">🗑</button>`:""}
+      </div>
+    </div>`;
+  });
+
+  html+=`</div>
+  <button class="add-proj-btn" style="margin-top:10px" onclick="openAddProjectModal()">
+    <span style="font-size:22px">➕</span> Add New Project / Site
+  </button>
+  </div>`;
+  return html;
+}
+
+function renderProjectDetail(){
+  const p=openProj();
+  if(!p)return renderHome();
+
+  const totalItems=p.items.length;
+  const totalQty=p.items.reduce((s,it)=>s+it.qty,0);
+
+  let html=`<div class="content">
+  <button class="back-btn" onclick="closeProject()">← Back to Projects</button>
+
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px;">
+    <div>
+      <div style="font-size:20px;font-weight:900;color:var(--text)">${p.emoji||"🏠"} ${p.name}</div>
+      <div style="font-size:12px;color:var(--muted);margin-top:3px">${totalItems} items • Total qty: ${totalQty}</div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end">
+      ${totalItems>0?`<button class="btn-green-sm" onclick="exportPDF('${p.id}')">📄 PDF</button>`:""}
+    </div>
+  </div>`;
+
+  // Summary
+  if(totalItems>0){
+    const cats=[...new Set(p.items.map(i=>i.cat))];
+    html+=`<div class="summary-box">
+      <div class="summary-title">📊 Summary</div>
+      <div class="summary-grid">
+        <div class="summary-item"><div class="summary-num">${totalItems}</div><div class="summary-label">Items</div></div>
+        <div class="summary-item"><div class="summary-num">${totalQty}</div><div class="summary-label">Total Qty</div></div>
+        <div class="summary-item"><div class="summary-num">${cats.length}</div><div class="summary-label">Categories</div></div>
+      </div>
+    </div>`;
+  }
+
+  if(p.done){
+    html+=`<div class="done-banner">
+      <div class="done-banner-icon">✅</div>
+      <div><div class="done-banner-title">Project Marked Done!</div><div class="done-banner-sub">All materials listed & ready</div></div>
+      <button class="done-banner-btn" onclick="toggleDone('${p.id}')">Reopen</button>
+    </div>`;
+  }
+
+  if(!p.items.length){
+    html+=`<div class="empty-state">
+      <div class="empty-icon">📦</div>
+      <div class="empty-title">No items yet</div>
+      <div class="empty-sub">Tap the <b>+</b> button below<br/>or go to <b>Search</b> tab to add materials</div>
+    </div>`;
+  } else {
+    p.items.forEach((item,i)=>{
+      const emoji=EMOJI[item.itemName]||"📦";
+      html+=`<div class="list-item">
+        <div class="list-item-top">
+          <div class="item-img">${emoji}</div>
+          <div class="item-main">
+            <div class="item-name">${item.name}</div>
+            <div class="item-brand-row">${item.brand} • ${item.cat}<span class="item-price-chip">${item.price||""}</span></div>
+          </div>
+          <div class="item-controls">
+            <button class="qty-btn" onclick="changeQty('${p.id}','${item.id}',-1)">−</button>
+            <span class="qty-display">${item.qty}</span>
+            <button class="qty-btn" onclick="changeQty('${p.id}','${item.id}',1)">+</button>
+          </div>
+          <button class="item-delete" onclick="deleteItem('${p.id}','${item.id}')">🗑</button>
+        </div>
+        <div class="item-detail-row">
+          <span class="detail-chip">${item.unit}</span>
+          ${item.size?`<span class="detail-chip green">📐 ${item.size}</span>`:""}
+          ${item.length?`<span class="detail-chip green">📏 ${item.length}</span>`:""}
+          ${item.weight?`<span class="detail-chip green">⚖️ ${item.weight}</span>`:""}
+          ${item.notes?`<span class="notes-chip">"${item.notes}"</span>`:""}
+        </div>
+      </div>`;
+    });
+  }
+
+  if(!p.done && p.items.length>0){
+    html+=`<button class="btn-done" onclick="toggleDone('${p.id}')">✅ Mark as Done</button>`;
+  }
+
+  html+=`</div>`;
+
+  // FAB to add items
+  html+=`<button class="fab" onclick="switchTab('search')" title="Add item">＋</button>`;
+
+  return html;
+}
+
+function renderSearch(){
+  const curProj=S.openProjectId?openProj():proj();
+  let html=`<div class="content">`;
+
+  html+=`<div style="font-size:12px;color:var(--muted);margin-bottom:10px;font-weight:600;">Adding to: <b style="color:var(--blue)">${curProj?curProj.name:"No project"}</b>
+    <span onclick="switchTab('home')" style="margin-left:8px;color:var(--blue);text-decoration:underline;cursor:pointer;font-size:11px;">Change ›</span>
+  </div>`;
+
+  html+=`<div class="card">
+  <div class="card-title">🔍 Search Items & Brands</div>
+  <div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input class="search-input" id="searchInput" type="text" placeholder="Type: bulb, wire, pipe, switch..." 
+      value="${S.search}" oninput="onSearch(this.value)" autocomplete="off"/>
+    ${S.search?`<button class="clear-btn" onclick="clearSearch()">×</button>`:""}
+  </div>`;
+
+  if(S.selectedProduct){
+    const p=S.selectedProduct;
+    const emoji=EMOJI[p.itemName]||"📦";
+    const sizesForItem=SIZES[p.itemName]||[];
+    html+=`<div class="add-form">
+      <div class="add-form-header">
+        <div class="add-form-emoji">${emoji}</div>
+        <div>
+          <div class="add-form-brand">${p.brand}</div>
+          <div class="add-form-item">${p.itemName.toUpperCase()} • ${p.price}</div>
+        </div>
+      </div>
+      <div class="form-grid">
+        <div class="form-group">
+          <div class="form-label">Quantity</div>
+          <input class="form-input" type="number" id="qtyInput" value="${S.qty}" min="1" oninput="S.qty=Number(this.value)||1"/>
+        </div>
+        <div class="form-group">
+          <div class="form-label">Unit</div>
+          <select class="form-select" onchange="S.unit=this.value">
+            ${UNITS.map(u=>`<option ${u===S.unit?"selected":""}>${u}</option>`).join("")}
+          </select>
+        </div>
+        ${sizesForItem.length?`
+        <div class="form-group full">
+          <div class="form-label">Size / Rating</div>
+          <select class="form-select" onchange="S.size=this.value">
+            <option value="">-- Select size --</option>
+            ${sizesForItem.map(s=>`<option ${s===S.size?"selected":""}>${s}</option>`).join("")}
+          </select>
+        </div>`:`
+        <div class="form-group full">
+          <div class="form-label">Size (optional)</div>
+          <input class="form-input" type="text" placeholder="e.g. 2.5sq mm, 1 inch..." value="${S.size}" oninput="S.size=this.value"/>
+        </div>`}
+        <div class="form-group">
+          <div class="form-label">Length (optional)</div>
+          <input class="form-input" type="text" placeholder="e.g. 10m, 5ft..." value="${S.length}" oninput="S.length=this.value"/>
+        </div>
+        <div class="form-group">
+          <div class="form-label">Weight (optional)</div>
+          <input class="form-input" type="text" placeholder="e.g. 2kg, 500g..." value="${S.weight}" oninput="S.weight=this.value"/>
+        </div>
+        <div class="form-group full">
+          <div class="form-label">Notes (optional)</div>
+          <input class="form-input" type="text" placeholder="Any notes..." value="${S.notes}" oninput="S.notes=this.value"/>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn-blue" onclick="addToList()" style="font-size:15px;padding:13px;">➕ Add to List</button>
+        <button class="btn-outline" onclick="clearSelected()">Back</button>
+      </div>
+    </div>`;
+  } else if(S.suggestions.length>0){
+    html+=`<div style="font-size:10px;color:var(--blue);font-weight:800;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;">⭐ Popular Brands First</div>`;
+    S.suggestions.forEach((s,i)=>{
+      const emoji=EMOJI[s.itemName]||"📦";
+      html+=`<div class="suggest-item ${s.popular?"popular":"normal"}" onclick="selectProduct(${i})">
+        <div class="suggest-emoji">${emoji}</div>
+        <div class="suggest-info">
+          <div class="suggest-brand">${s.brand}</div>
+          <div class="suggest-item-name">${s.itemName.toUpperCase()} • ${s.cat}</div>
+        </div>
+        <div class="suggest-right">
+          <div class="suggest-price">${s.price}</div>
+          ${s.popular?`<div class="popular-badge">★ TOP</div>`:""}
+        </div>
+      </div>`;
+    });
+  } else if(S.search&&!S.suggestions.length){
+    html+=`<div style="text-align:center;padding:20px;color:var(--muted);font-size:14px;">
+      No results for "<b>${S.search}</b>"<br/><span style="font-size:12px">Try: bulb, wire, pipe, fan, mcb, cement...</span>
+    </div>`;
+  }
+  html+=`</div>`;
+
+  html+=`<div class="card">
+    <div class="card-title">⚡ Quick Search</div>
+    <div class="quick-chips">
+    ${QUICK_ITEMS.map(q=>`<button class="quick-chip" onclick="quickSearch('${q.name}')">${q.emoji} ${q.name}</button>`).join("")}
+    </div>
+  </div>`;
+
+  html+=`</div>`;
+  return html;
+}
+
+function renderAbout(){
+  return`<div class="content">
+    <div class="card" style="text-align:center;padding:28px 20px;">
+      <div style="font-size:52px;margin-bottom:12px">🛠️</div>
+      <div style="font-size:22px;font-weight:900;color:var(--blue)">MatList Pro</div>
+      <div style="font-size:12px;color:var(--muted);margin-top:4px">Version 2.0 • Made for Indian Professionals</div>
+      <div style="margin-top:20px;text-align:left;">
+        ${[
+          ["🔍","Search 250+ Indian brands"],
+          ["⭐","Popular brands listed first"],
+          ["📁","Multiple project tabs"],
+          ["➕","+ button to add items instantly"],
+          ["📐","Size, Length & Weight fields"],
+          ["🖼️","Item emojis & visual icons"],
+          ["✅","Mark project as Done"],
+          ["💾","Auto-saves to your phone"],
+          ["📄","Export to PDF"],
+          ["📴","Works 100% offline"],
+        ].map(([icon,text])=>`<div style="display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--border);font-size:14px;font-weight:600;color:var(--text2)"><span style="font-size:20px">${icon}</span>${text}</div>`).join("")}
+      </div>
+    </div>
+    <div class="card" style="text-align:center;">
+      <div style="font-size:13px;color:var(--text2);line-height:2;font-weight:600;">
+        <b style="color:var(--blue)">📲 Install on Android:</b><br/>
+        Open in Chrome → Tap ⋮ (3 dots)<br/>
+        → "Add to Home screen" → Add<br/>
+        <span style="font-size:11px;color:var(--muted)">Works like a real app, fully offline!</span>
+      </div>
+    </div>
+  </div>`;
+}
+
+// ===== ACTIONS =====
+function switchTab(t){
+  S.tab=t;
+  if(t==="search"){S.selectedProduct=null;}
+  render();
+  if(t==="search"){setTimeout(()=>{const el=document.getElementById("searchInput");if(el)el.focus();},80);}
+}
+
+function openProject(id){S.openProjectId=id;S.activeProjectId=id;save();render();}
+function closeProject(){S.openProjectId=null;render();}
+
+function onSearch(val){
+  S.search=val;S.selectedProduct=null;
+  S.suggestions=doSearch(val);
+  render();
+  setTimeout(()=>{const el=document.getElementById("searchInput");if(el){el.focus();el.setSelectionRange(el.value.length,el.value.length);}},10);
+}
+function quickSearch(term){S.search=term;S.selectedProduct=null;S.suggestions=doSearch(term);S.tab="search";render();}
+function clearSearch(){S.search="";S.suggestions=[];S.selectedProduct=null;render();}
+function selectProduct(i){S.selectedProduct=S.suggestions[i];render();}
+function clearSelected(){S.selectedProduct=null;render();}
+
+function addToList(){
+  const p=S.selectedProduct;if(!p)return;
+  const targetProjId=S.openProjectId||S.activeProjectId;
+  const pr=proj(targetProjId);if(!pr)return;
+  const item={
+    id:Date.now().toString(),
+    name:p.itemName.charAt(0).toUpperCase()+p.itemName.slice(1),
+    itemName:p.itemName,
+    brand:p.brand,cat:p.cat,price:p.price,
+    qty:S.qty,unit:S.unit,notes:S.notes,
+    size:S.size,length:S.length,weight:S.weight,
+  };
+  pr.items.push(item);save();
+  S.search="";S.suggestions=[];S.selectedProduct=null;
+  S.qty=1;S.notes="";S.size="";S.length="";S.weight="";
+  showToast(`✅ ${p.brand} ${item.name} added!`);
+  // Go back to project detail
+  S.openProjectId=targetProjId;S.tab="home";render();
+}
+
+function changeQty(projId,itemId,delta){
+  const pr=proj(projId);if(!pr)return;
+  const item=pr.items.find(i=>i.id===itemId);if(!item)return;
+  item.qty=Math.max(1,item.qty+delta);
+  save();render();
+}
+
+function deleteItem(projId,itemId){
+  const pr=proj(projId);if(!pr)return;
+  pr.items=pr.items.filter(i=>i.id!==itemId);
+  save();render();
+}
+
+function toggleDone(projId){
+  const pr=proj(projId);if(!pr)return;
+  pr.done=!pr.done;save();render();
+  if(pr.done)showToast("✅ Project marked as Done!");
+}
+
+let modalAction=null;
+function openAddProjectModal(){
+  modalAction="add";
+  document.getElementById("modalTitle").textContent="📁 New Project / Work Site";
+  document.getElementById("modalInput").value="";
+  document.getElementById("modalInput").placeholder="e.g. Home A, Office Wiring, Shop...";
+  document.getElementById("modal").style.display="flex";
+  setTimeout(()=>document.getElementById("modalInput").focus(),100);
+}
+function closeModal(){document.getElementById("modal").style.display="none";}
+function confirmModal(){
+  const name=document.getElementById("modalInput").value.trim();
+  if(!name)return;
+  const emojis=["🏠","🏡","🏢","🏗️","🏬","🏭","🏘️","🏚️"];
+  const id="p"+Date.now();
+  S.projects.push({id,name,emoji:emojis[S.projects.length%emojis.length],items:[],done:false});
+  S.activeProjectId=id;save();closeModal();
+  S.openProjectId=id;S.tab="home";render();
+}
+function deleteProject(id){
+  if(S.projects.length<=1){showToast("⚠️ Need at least one project");return;}
+  S.projects=S.projects.filter(p=>p.id!==id);
+  if(S.activeProjectId===id)S.activeProjectId=S.projects[0].id;
+  if(S.openProjectId===id)S.openProjectId=null;
+  save();render();
+}
+
+function showToast(msg){
+  const t=document.getElementById("toast");
+  t.textContent=msg;t.style.display="block";
+  setTimeout(()=>t.style.display="none",2500);
+}
+
+function exportPDF(projId){
+  const p=proj(projId);if(!p||!p.items.length)return;
+  const rows=p.items.map((item,i)=>`
+    <tr>
+      <td>${i+1}</td>
+      <td>${EMOJI[item.itemName]||"📦"} <b>${item.name}</b></td>
+      <td>${item.brand}</td>
+      <td>${item.cat}</td>
+      <td><b>${item.qty}</b> ${item.unit}</td>
+      <td>${item.size||"-"}</td>
+      <td>${item.length||"-"}</td>
+      <td>${item.weight||"-"}</td>
+      <td>${item.price||"-"}</td>
+      <td>${item.notes||"-"}</td>
+    </tr>`).join("");
+  const html=`<!DOCTYPE html><html><head><meta charset="UTF-8"/>
+  <style>
+    body{font-family:Arial,sans-serif;padding:30px;color:#0D1B3E}
+    h1{color:#1565C0;font-size:22px;margin-bottom:4px}
+    .meta{color:#666;font-size:13px;margin-bottom:20px}
+    table{width:100%;border-collapse:collapse}
+    th{background:#1565C0;color:white;padding:10px 10px;text-align:left;font-size:12px}
+    td{padding:8px 10px;border-bottom:1px solid #E3F2FD;font-size:12px}
+    tr:nth-child(even) td{background:#F5F8FF}
+    .footer{margin-top:30px;font-size:11px;color:#aaa;text-align:center}
+  </style></head><body>
+  <h1>🛠️ ${p.name} — Materials List</h1>
+  <div class="meta">Date: ${new Date().toLocaleDateString("en-IN",{day:"2-digit",month:"long",year:"numeric"})} | Items: ${p.items.length} | Total Qty: ${p.items.reduce((s,i)=>s+i.qty,0)}</div>
+  <table>
+    <tr><th>#</th><th>Item</th><th>Brand</th><th>Category</th><th>Qty</th><th>Size</th><th>Length</th><th>Weight</th><th>Est.Price</th><th>Notes</th></tr>
+    ${rows}
+  </table>
+  <div class="footer">MatList Pro v2.0 • Made for Indian Professionals</div>
+  </body></html>`;
+  const blob=new Blob([html],{type:"text/html"});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url;a.download=p.name.replace(/\s+/g,"_")+"_list.html";
+  document.body.appendChild(a);a.click();document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  showToast("📄 List exported!");
+}
+
+document.addEventListener("keydown",e=>{
+  if(e.key==="Enter"&&document.getElementById("modal").style.display==="flex")confirmModal();
+});
+
+load();render();
+</script>
+
+<script>
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}
+</script>
+</body>
+</html>
